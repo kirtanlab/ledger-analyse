@@ -1,0 +1,21 @@
+[project]
+name = "ledger-risk-agent"
+version = "0.1.0"
+description = "Journal entry risk scoring and an AI agent on Databricks, reproducing published research on synthetic data"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyyaml>=6"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ledger_risk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

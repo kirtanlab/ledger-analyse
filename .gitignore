@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Databricks
+.databricks/
+.bundle/
+
+# Data never goes in Git: it stays in the Databricks volume
+data/
+*.csv
+*.parquet
+
+# Secrets and local settings
+.env
+.databrickscfg
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/

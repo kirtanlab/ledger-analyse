@@ -1,0 +1,32 @@
+# Databricks bundle: defines what gets deployed to the workspace, as code.
+# Replace <your-workspace-url> with the address you see in the browser when you open Databricks.
+bundle:
+  name: ledger_risk_agent
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog. Free Edition gives you one called "workspace".
+    default: workspace
+  env:
+    description: Prefix that keeps dev and prod schemas apart.
+    default: dev
+
+targets:
+  dev:
+    mode: development   # deploys under your user folder and prefixes resource names with [dev <you>]
+    default: true
+    workspace:
+      host: https://<your-workspace-url>
+    variables:
+      env: dev
+
+  prod:
+    mode: production
+    workspace:
+      host: https://<your-workspace-url>
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod
+    variables:
+      env: prod

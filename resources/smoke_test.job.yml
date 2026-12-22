@@ -1,0 +1,13 @@
+# First job: proves the workspace, schemas, volume and dataset are all in place.
+# No cluster settings: notebook tasks run on serverless compute.
+resources:
+  jobs:
+    smoke_test:
+      name: ledger_risk_smoke_test
+      tasks:
+        - task_key: check_workspace
+          notebook_task:
+            notebook_path: ../src/notebooks/00_smoke_test
+            base_parameters:
+              catalog: ${var.catalog}
+              env: ${var.env}
