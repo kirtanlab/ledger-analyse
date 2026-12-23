@@ -7,7 +7,7 @@ resources:
       tasks:
         - task_key: check_workspace
           notebook_task:
-            notebook_path: ../src/notebooks/00_smoke_test
+            notebook_path: ../src/notebooks/00_smoke_test.py
             base_parameters:
               catalog: ${var.catalog}
               env: ${var.env}
